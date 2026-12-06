@@ -729,7 +729,7 @@
 
   // UTILS
   function fmt$(n) { return '$' + Number(n).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2}); }
-  function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
   function getBadge(type) {
     if(type==='crypto') return `<span class="badge b-crypto">Crypto</span>`;
     if(type==='call') return `<span class="badge b-call">Call</span>`;
