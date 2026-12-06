@@ -233,7 +233,7 @@ A user has uploaded their 401k plan document. Analyze it and return ONLY valid J
   "summary": "2-3 sentence plain-English overview of the plan for a first-time employee",
   "keyFacts": [
     {"label": "Employer Match", "value": "e.g. 50% up to 6%", "note": "short plain-English note", "color": "green"},
-    {"label": "Employee Contribution Limit", "value": "e.g. $23,500/yr (2025)", "note": "short note", "color": "sky"},
+    {"label": "Employee Contribution Limit", "value": "e.g. $24,500/yr (2026)", "note": "short note", "color": "sky"},
     {"label": "Vesting Schedule", "value": "e.g. 3-year graded", "note": "short note", "color": "gold"},
     {"label": "Eligible After", "value": "e.g. 90 days", "note": "short note", "color": "sky"}
   ],
@@ -270,7 +270,9 @@ A user has uploaded their 401k plan document. Analyze it and return ONLY valid J
   ]
 }
 
-If you cannot find specific values in the document for required fields, use reasonable 2025 defaults and note them as "Standard Plan Default". Keep all explanations under a 7th-grade reading level.
+If you cannot find specific values in the document for required fields, use reasonable defaults and note them as "Standard Plan Default".
+
+IRS employee contribution limits (use these, not older figures): 2026: $24,500, plus an $8,000 catch-up at age 50+ ($11,250 instead at ages 60-63). 2027: $25,500, plus an $8,500 catch-up at age 50+ ($11,750 instead at ages 60-63). Keep all explanations under a 7th-grade reading level.
 
 Here is the 401k plan document text:
 ---

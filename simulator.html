@@ -16,7 +16,7 @@
   <meta name="twitter:description" content="Track stocks, options, puts, and crypto. Compare tickers side-by-side. Paper trade like a pro."/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="shared.css?v=7"/>
+  <link rel="stylesheet" href="shared.css?v=8"/>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <style>
@@ -269,6 +269,7 @@
       .page-hero{padding:calc(var(--nav-h)+28px) 22px 36px;}
     }
   </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this real money?","acceptedAnswer":{"@type":"Answer","text":"No. It's a paper-trading tracker. You log trades, real or practice, and it tracks their value, returns and your notes. It doesn't connect to a brokerage or place orders."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"Yes, sign in with Google. Your trades, Roth contributions and allocation targets are saved to your account, and only you can read them."}},{"@type":"Question","name":"Where do the prices come from?","acceptedAnswer":{"@type":"Answer","text":"Stock quotes come from Finnhub and crypto prices from Yahoo Finance, fetched through Finnpath's server. They can lag the market by up to about a minute."}},{"@type":"Question","name":"What does Allocation & Rebalancing do?","acceptedAnswer":{"@type":"Answer","text":"You set a target percentage for each bucket (the default is Core 80 / Gold 10 / Play 10), and each holding is placed in a bucket. The panel shows how far each bucket has drifted from its target. It flags a rebalance when any bucket is off by more than your band (±5 points by default)."}},{"@type":"Question","name":"What's the difference between \"Buy & sell\" and \"New money only\"?","acceptedAnswer":{"@type":"Answer","text":"Buy & sell lists the trades that would bring every bucket back to target without adding cash. New money only splits a contribution across your underweight buckets and never sells, which avoids capital gains tax in a taxable account."}},{"@type":"Question","name":"What is \"Other $\"?","acceptedAnswer":{"@type":"Answer","text":"Money you hold outside the tracker, such as cash or a 401(k) fund. Adding it means your percentages reflect everything you own."}}]}</script>
 </head>
 <body>
 
@@ -525,7 +526,8 @@
         <div>
           <label style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--white-dim);display:block;margin-bottom:8px">Tax Year</label>
           <select id="roth-year" style="background:var(--navy-card);border:1px solid var(--border);color:#fff;padding:10px 14px;border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.88rem;width:100%;outline:none">
-            <option value="2026">2026</option>
+            <option value="2027">2027</option>
+            <option value="2026" selected>2026</option>
             <option value="2025">2025</option>
           </select>
         </div>
@@ -610,13 +612,13 @@
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
       <div class="panel" style="padding:16px 18px">
         <div style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--white-dim);margin-bottom:6px">Single Phase-Out Starts</div>
-        <div style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:var(--coral)">$165,000</div>
-        <div style="font-size:.72rem;color:var(--white-dim);margin-top:3px">Fully phased out at $180,000</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:var(--coral)">$153,000</div>
+        <div style="font-size:.72rem;color:var(--white-dim);margin-top:3px">Fully phased out at $168,000 (2027: $158,000–$173,000)</div>
       </div>
       <div class="panel" style="padding:16px 18px">
         <div style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--white-dim);margin-bottom:6px">Married (MFJ) Phase-Out Starts</div>
-        <div style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:var(--coral)">$246,000</div>
-        <div style="font-size:.72rem;color:var(--white-dim);margin-top:3px">Fully phased out at $261,000</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:var(--coral)">$242,000</div>
+        <div style="font-size:.72rem;color:var(--white-dim);margin-top:3px">Fully phased out at $252,000 (2027: $250,000–$260,000)</div>
       </div>
       <div class="panel" style="padding:16px 18px">
         <div style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--white-dim);margin-bottom=6px">Tax Deadline to Contribute</div>
@@ -627,6 +629,18 @@
   </div>
 
 </div><!-- /dashboard -->
+
+<section class="tool-faq" aria-labelledby="tool-faq-h">
+  <div class="tool-faq-eyebrow">How it works</div>
+  <h2 id="tool-faq-h">Common questions</h2>
+  <details><summary>Is this real money?</summary><p>No. It's a paper-trading tracker. You log trades, real or practice, and it tracks their value, returns and your notes. It doesn't connect to a brokerage or place orders.</p></details>
+  <details><summary>Do I need an account?</summary><p>Yes, sign in with Google. Your trades, Roth contributions and allocation targets are saved to your account, and only you can read them.</p></details>
+  <details><summary>Where do the prices come from?</summary><p>Stock quotes come from Finnhub and crypto prices from Yahoo Finance, fetched through Finnpath's server. They can lag the market by up to about a minute.</p></details>
+  <details><summary>What does Allocation &amp; Rebalancing do?</summary><p>You set a target percentage for each bucket (the default is Core 80 / Gold 10 / Play 10), and each holding is placed in a bucket. The panel shows how far each bucket has drifted from its target. It flags a rebalance when any bucket is off by more than your band (±5 points by default).</p></details>
+  <details><summary>What's the difference between &quot;Buy &amp; sell&quot; and &quot;New money only&quot;?</summary><p>Buy &amp; sell lists the trades that would bring every bucket back to target without adding cash. New money only splits a contribution across your underweight buckets and never sells, which avoids capital gains tax in a taxable account.</p></details>
+  <details><summary>What is &quot;Other <!-- MODAL: Log Trade -->quot;?</summary><p>Money you hold outside the tracker, such as cash or a 401(k) fund. Adding it means your percentages reflect everything you own.</p></details>
+  <p class="tool-faq-note">For education only, not financial advice. Talk with a licensed financial advisor about your own situation.</p>
+</section>
 
 <!-- MODAL: Log Trade -->
 <div class="modal-bd" id="modal-tx">
@@ -1073,10 +1087,15 @@
 
   // ── ROTH IRA TRACKER ─────────────────────────────────────────────────────
   const ROTH_LIMITS = {
+    '2027': { under50: 7500, age50plus: 8600 },
     '2026': { under50: 7500, age50plus: 8600 },
     '2025': { under50: 7000, age50plus: 8000 },
   };
-  const ROTH_PHASEOUT_SINGLE  = { start: 165000, end: 180000 };
+  const ROTH_PHASEOUT_SINGLE = {
+    '2027': { start: 158000, end: 173000 },
+    '2026': { start: 153000, end: 168000 },
+    '2025': { start: 150000, end: 165000 },
+  };
 
   function getRothLimit() {
     const year = document.getElementById('roth-year')?.value || '2026';
@@ -1107,7 +1126,8 @@
     const detailEl = document.getElementById('roth-eligibility-detail');
     const banner   = document.getElementById('backdoor-banner');
     if (!statusEl || income === 0) return;
-    const { start, end } = ROTH_PHASEOUT_SINGLE;
+    const year = document.getElementById('roth-year')?.value || '2026';
+    const { start, end } = ROTH_PHASEOUT_SINGLE[year] || ROTH_PHASEOUT_SINGLE['2026'];
     if (income < start) {
       statusEl.textContent = '✅ Direct Contribution';
       statusEl.style.color = 'var(--green)';
@@ -1129,9 +1149,12 @@
   function updateRothDaysLeft() {
     const el = document.getElementById('roth-days-left');
     if (!el) return;
-    const deadline = new Date('2027-04-15');
+    const year     = +(document.getElementById('roth-year')?.value || 2026);
+    const deadline = new Date(year + 1, 3, 15);
     const days     = Math.ceil((deadline - new Date()) / 86400000);
-    el.textContent = `${days} days left to contribute for tax year 2026 (deadline: Apr 15, 2027)`;
+    el.textContent = days < 0
+      ? `The deadline for tax year ${year} has passed (Apr 15, ${year + 1})`
+      : `${days} days left to contribute for tax year ${year} (deadline: Apr 15, ${year + 1})`;
   }
 
   // ── ALLOCATION TARGETS & REBALANCING ─────────────────────────────────────────
@@ -1379,7 +1402,7 @@
     if (btn) { btn.textContent='Saved ✓'; btn.style.background='var(--sky)'; setTimeout(()=>{ btn.textContent='Save'; btn.style.background='var(--green)'; },2000); }
   };
 
-  document.getElementById('roth-year')?.addEventListener('change',  () => { if(currentUser) loadRothData(currentUser.uid); });
+  document.getElementById('roth-year')?.addEventListener('change',  () => { updateRothEligibility(); updateRothDaysLeft(); if(currentUser) loadRothData(currentUser.uid); });
   document.getElementById('roth-age')?.addEventListener('change',   () => updateRothRing(parseFloat(document.getElementById('roth-amount')?.value)||0));
   document.getElementById('roth-income')?.addEventListener('input', () => updateRothEligibility());
   document.getElementById('roth-amount')?.addEventListener('input', () => updateRothRing(parseFloat(document.getElementById('roth-amount')?.value)||0));

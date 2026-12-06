@@ -16,7 +16,7 @@
   <meta name="twitter:description" content="Compare holding your company stock, selling over time, or selling now, after tax, across thousands of simulated markets."/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="/shared.css?v=7"/>
+  <link rel="stylesheet" href="/shared.css?v=8"/>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha384-bs/nf9FbdNouRbMiFcrcZfLXYPKiPaGVGplVbv7dLGECccEXDW+S3zjqSKR5ZEaD" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <style>
@@ -122,6 +122,7 @@
     .rsu .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--white);color:var(--navy);padding:9px 14px;border-radius:9px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:300}.rsu .toast.on{opacity:1}
     .rsu section{padding:0}
   </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the planner compare?","acceptedAnswer":{"@type":"Answer","text":"Holding all your company stock, following a selldown plan, and selling everything now. All three run through the same 2,000 or 5,000 simulated markets and are compared after tax."}},{"@type":"Question","name":"How are taxes handled?","acceptedAnswer":{"@type":"Answer","text":"Each sale pays long-term capital gains tax: federal, plus the 3.8% NIIT if it applies, plus state. Shares still held at the end are valued after the tax you'd owe to sell them. Short-term gains aren't modeled."}},{"@type":"Question","name":"Why does entering a ticker change the results?","acceptedAnswer":{"@type":"Answer","text":"The planner uses up to 5 years of weekly prices to estimate how much your stock swings and how it moves with your other investments. The expected return stays a conservative long-run assumption."}},{"@type":"Question","name":"Why would selling make sense if my company is doing well?","acceptedAnswer":{"@type":"Answer","text":"One company's stock can drop far more than a broad index fund, and if you work there, your paycheck depends on the same company. Spreading the money out lowers the chance of one bad outcome hurting you twice."}},{"@type":"Question","name":"Is my information saved?","acceptedAnswer":{"@type":"Answer","text":"No. If you enter a ticker, Finnpath's server looks up its price history."}}]}</script>
 </head>
 <body>
 
@@ -297,6 +298,17 @@
     </ul>
     <p class="disc">Education only, not investment, tax or legal advice. Results are hypothetical, rely on simplified assumptions, and are not a prediction or guarantee. Talk with a qualified financial advisor or tax professional before acting.</p>
   </section>
+
+<section class="tool-faq" aria-labelledby="tool-faq-h">
+  <div class="tool-faq-eyebrow">How it works</div>
+  <h2 id="tool-faq-h">Common questions</h2>
+  <details><summary>What does the planner compare?</summary><p>Holding all your company stock, following a selldown plan, and selling everything now. All three run through the same 2,000 or 5,000 simulated markets and are compared after tax.</p></details>
+  <details><summary>How are taxes handled?</summary><p>Each sale pays long-term capital gains tax: federal, plus the 3.8% NIIT if it applies, plus state. Shares still held at the end are valued after the tax you'd owe to sell them. Short-term gains aren't modeled.</p></details>
+  <details><summary>Why does entering a ticker change the results?</summary><p>The planner uses up to 5 years of weekly prices to estimate how much your stock swings and how it moves with your other investments. The expected return stays a conservative long-run assumption.</p></details>
+  <details><summary>Why would selling make sense if my company is doing well?</summary><p>One company's stock can drop far more than a broad index fund, and if you work there, your paycheck depends on the same company. Spreading the money out lowers the chance of one bad outcome hurting you twice.</p></details>
+  <details><summary>Is my information saved?</summary><p>No. If you enter a ticker, Finnpath's server looks up its price history.</p></details>
+  <p class="tool-faq-note">For education only, not financial advice. Talk with a licensed financial advisor about your own situation.</p>
+</section>
 
   <section class="card cta">
     <div><h2 style="margin:0">Get more on RSUs and equity pay</h2><p class="sub" style="margin:4px 0 0">Plain-English guides on vesting, taxes and diversifying, in your inbox.</p></div>

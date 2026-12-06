@@ -16,7 +16,7 @@
   <meta name="twitter:description" content="Upload your 401k plan documents and get a plain-English breakdown of your options, employer match, vesting schedule, and hypothetical investing scenarios."/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="shared.css?v=7"/>
+  <link rel="stylesheet" href="shared.css?v=8"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <style>
     /* ── PAGE HERO ── */
@@ -197,6 +197,7 @@
       .facts-grid { grid-template-columns: 1fr 1fr; }
     }
   </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the 401k Decoder do?","acceptedAnswer":{"@type":"Answer","text":"Upload your plan document and get a plain-English summary of your investment options, employer match, vesting schedule and some hypothetical scenarios."}},{"@type":"Question","name":"What happens to my document?","acceptedAnswer":{"@type":"Answer","text":"Your browser reads the file and pulls out the text (up to the first 30 pages, about 15,000 characters). That text is sent through Finnpath's server to Google's Gemini AI to write the summary. The file itself isn't uploaded, and Finnpath doesn't store the text or the results."}},{"@type":"Question","name":"Which document should I use?","acceptedAnswer":{"@type":"Answer","text":"Your Summary Plan Description (SPD), or the plan highlights and fee disclosure from HR or your 401(k) provider's website. Account statements don't contain the plan rules."}},{"@type":"Question","name":"How much can I put in my 401(k)?","acceptedAnswer":{"@type":"Answer","text":"For 2026 the IRS limit is $24,500, plus an $8,000 catch-up if you're 50 or older ($11,250 at ages 60 to 63). For 2027 it rises to $25,500, plus $8,500 at 50 or older ($11,750 at 60 to 63). Your employer's match doesn't count toward your limit."}},{"@type":"Question","name":"Can I trust the summary?","acceptedAnswer":{"@type":"Answer","text":"Use it as a starting point. AI can misread a document, so check anything important, like the match formula or vesting schedule, against the plan document or with HR."}}]}</script>
 </head>
 <body>
 
@@ -242,7 +243,7 @@
       <input type="file" id="pdf-input" accept=".pdf,.txt" aria-label="Upload your 401k plan PDF"/>
       <div class="upload-icon">📄</div>
       <h3>Drop your 401k plan document here</h3>
-      <p>Accepts PDF or plain text files — your document never leaves your browser</p>
+      <p>Accepts PDF or plain text files. Your file stays on your device; only its text is sent to our AI to write your summary, and we don't store it.</p>
     </div>
     <div class="file-name" id="file-name-display">
       <span>✓</span><span id="file-name-text"></span>
@@ -505,6 +506,17 @@
 
   function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
 </script>
+
+<section class="tool-faq" aria-labelledby="tool-faq-h">
+  <div class="tool-faq-eyebrow">How it works</div>
+  <h2 id="tool-faq-h">Common questions</h2>
+  <details><summary>What does the 401k Decoder do?</summary><p>Upload your plan document and get a plain-English summary of your investment options, employer match, vesting schedule and some hypothetical scenarios.</p></details>
+  <details><summary>What happens to my document?</summary><p>Your browser reads the file and pulls out the text (up to the first 30 pages, about 15,000 characters). That text is sent through Finnpath's server to Google's Gemini AI to write the summary. The file itself isn't uploaded, and Finnpath doesn't store the text or the results.</p></details>
+  <details><summary>Which document should I use?</summary><p>Your Summary Plan Description (SPD), or the plan highlights and fee disclosure from HR or your 401(k) provider's website. Account statements don't contain the plan rules.</p></details>
+  <details><summary>How much can I put in my 401(k)?</summary><p>For 2026 the IRS limit is $24,500, plus an $8,000 catch-up if you're 50 or older ($11,250 at ages 60 to 63). For 2027 it rises to $25,500, plus $8,500 at 50 or older ($11,750 at 60 to 63). Your employer's match doesn't count toward your limit.</p></details>
+  <details><summary>Can I trust the summary?</summary><p>Use it as a starting point. AI can misread a document, so check anything important, like the match formula or vesting schedule, against the plan document or with HR.</p></details>
+  <p class="tool-faq-note">For education only, not financial advice. Talk with a licensed financial advisor about your own situation.</p>
+</section>
 
 <!-- FOOTER -->
 <footer class="site-footer">

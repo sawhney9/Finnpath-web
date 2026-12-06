@@ -16,7 +16,7 @@
   <meta name="twitter:description" content="Compare Avalanche vs Snowball debt paydown strategies. See exactly how much interest you save and when you'll be debt-free."/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="shared.css?v=7"/>
+  <link rel="stylesheet" href="shared.css?v=8"/>
   <style>
     .page-hero { padding: calc(var(--nav-h) + 56px) 56px 56px; background: var(--navy-mid); border-bottom: 1px solid var(--border); position: relative; z-index: 1; }
     .page-hero-inner { max-width: 1160px; margin-inline: auto; }
@@ -213,6 +213,7 @@
   </style>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Avalanche or snowball: which should I use?","acceptedAnswer":{"@type":"Answer","text":"Avalanche pays off the highest interest rate first, which saves the most money. Snowball pays off the smallest balance first, which gives you quick wins. The planner shows exactly how much interest and time each one takes for your debts."}},{"@type":"Question","name":"What do I enter?","acceptedAnswer":{"@type":"Answer","text":"The balance, interest rate (APR) and minimum payment for each debt, plus any extra you can pay each month."}},{"@type":"Question","name":"What happens when a debt is paid off?","acceptedAnswer":{"@type":"Answer","text":"Its payment rolls into the next debt, so your payments get bigger as you go."}},{"@type":"Question","name":"Can I save my plan?","acceptedAnswer":{"@type":"Answer","text":"Yes. Sign in to save it, and only you can see it."}},{"@type":"Question","name":"What doesn't it model?","acceptedAnswer":{"@type":"Answer","text":"New charges, rate changes, promotional 0% periods and fees. It assumes fixed rates and on-time monthly payments."}}]}</script>
 </head>
 <body>
 
@@ -504,6 +505,17 @@
 
   </div>
 </div>
+
+<section class="tool-faq" aria-labelledby="tool-faq-h">
+  <div class="tool-faq-eyebrow">How it works</div>
+  <h2 id="tool-faq-h">Common questions</h2>
+  <details><summary>Avalanche or snowball: which should I use?</summary><p>Avalanche pays off the highest interest rate first, which saves the most money. Snowball pays off the smallest balance first, which gives you quick wins. The planner shows exactly how much interest and time each one takes for your debts.</p></details>
+  <details><summary>What do I enter?</summary><p>The balance, interest rate (APR) and minimum payment for each debt, plus any extra you can pay each month.</p></details>
+  <details><summary>What happens when a debt is paid off?</summary><p>Its payment rolls into the next debt, so your payments get bigger as you go.</p></details>
+  <details><summary>Can I save my plan?</summary><p>Yes. Sign in to save it, and only you can see it.</p></details>
+  <details><summary>What doesn't it model?</summary><p>New charges, rate changes, promotional 0% periods and fees. It assumes fixed rates and on-time monthly payments.</p></details>
+  <p class="tool-faq-note">For education only, not financial advice. Talk with a licensed financial advisor about your own situation.</p>
+</section>
 
 <script>
   const fmt$ = n => '$' + Math.round(n).toLocaleString();
