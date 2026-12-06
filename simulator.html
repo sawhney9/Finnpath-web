@@ -208,6 +208,34 @@
     .pos-no{background:rgba(232,96,76,.15);color:var(--coral);}
 
     /* MODAL */
+    /* Allocation & rebalancing */
+    .alloc-body{padding:16px 22px 20px;}
+    .alloc-status{white-space:nowrap;font-family:'Plus Jakarta Sans',sans-serif;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:100px;}
+    .alloc-status.ok{background:rgba(61,186,126,.12);color:var(--green);}
+    .alloc-status.warn{background:rgba(232,96,76,.12);color:var(--coral);}
+    .alloc-row{margin-bottom:16px;}
+    .alloc-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.85rem;margin-bottom:6px;}
+    .alloc-name{font-weight:700;}
+    .alloc-nums{font-size:.75rem;color:var(--white-dim);text-align:right;}
+    .alloc-track{position:relative;height:10px;background:var(--navy-card);border-radius:5px;}
+    .alloc-fill{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--sky);}
+    .alloc-fill.over{background:var(--coral);} .alloc-fill.under{background:var(--gold);}
+    .alloc-band{position:absolute;top:-3px;bottom:-3px;background:rgba(250,249,247,.08);border-radius:3px;}
+    .alloc-mark{position:absolute;top:-5px;bottom:-5px;width:2px;background:#fff;border-radius:1px;}
+    .alloc-tickers{font-size:.7rem;color:var(--white-dim);margin-top:5px;}
+    .alloc-moves{margin-top:18px;padding-top:16px;border-top:1px solid var(--border);}
+    .alloc-moves h4{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--white-dim);margin-bottom:10px;}
+    .alloc-mode{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;align-items:center;}
+    .alloc-mode input{width:140px;background:var(--navy-card);border:1px solid var(--border);color:#fff;padding:7px 10px;border-radius:8px;font-size:.8rem;}
+    .alloc-move{display:flex;justify-content:space-between;font-size:.85rem;padding:6px 0;}
+    .alloc-note{font-size:.72rem;color:var(--white-dim);margin-top:12px;line-height:1.5;}
+    .alloc-note a{color:var(--sky);}
+    .ae-bucket,.ae-head{display:grid;grid-template-columns:minmax(0,1fr) 64px 84px 32px;gap:8px;align-items:center;}
+    .ae-bucket{margin-bottom:8px;}
+    .ae-bucket input,.ae-assign select{background:var(--navy-card);border:1px solid var(--border);color:#fff;padding:9px 10px;border-radius:8px;font-size:.82rem;width:100%;box-sizing:border-box;}
+    .ae-head{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--white-dim);margin-bottom:4px;}
+    .ae-assign{display:grid;grid-template-columns:90px 1fr;gap:8px;align-items:center;margin-bottom:6px;font-size:.85rem;}
+    .ae-sum{font-size:.78rem;margin:6px 0 16px;}
     .modal-bd{position:fixed;inset:0;background:rgba(10,20,38,.88);backdrop-filter:blur(6px);z-index:1000;display:none;padding:40px 20px;overflow-y:auto;align-items:flex-start;justify-content:center;}
     .modal{background:var(--navy-mid);border:1px solid var(--border);border-radius:16px;padding:30px;width:100%;max-width:500px;margin:auto;}
     .modal h2{font-family:'Playfair Display',serif;margin-bottom:18px;font-size:1.4rem;}
@@ -356,6 +384,19 @@
       </div>
       <div id="holdings-list">
         <div class="empty-st"><div class="icon">📈</div><h3>No investments yet.</h3><p>Log your first trade to get started.</p></div>
+      </div>
+    </div>
+    <!-- ── ALLOCATION & REBALANCING ── -->
+    <div class="panel" id="alloc-panel">
+      <div class="panel-hdr">
+        <span>🎯 Allocation &amp; Rebalancing</span>
+        <span style="display:flex;gap:8px;align-items:center">
+          <span class="alloc-status" id="alloc-status"></span>
+          <button class="btn-out-green" id="alloc-edit-btn" style="padding:6px 12px">Edit targets</button>
+        </span>
+      </div>
+      <div class="alloc-body" id="alloc-body">
+        <div class="empty-st">Log a trade to see how your portfolio compares with your targets.</div>
       </div>
     </div>
     <div id="shared-portfolios-container"></div>
@@ -642,6 +683,24 @@
 
 
 
+<!-- MODAL: Allocation targets -->
+<div class="modal-bd" id="modal-alloc">
+  <div class="modal" style="max-width:560px">
+    <h2>Your target allocation</h2>
+    <p style="font-size:.82rem;color:var(--white-dim);margin-bottom:16px">Set the percentage you want in each bucket. "Other $" is for money you hold outside this tracker (for example cash in a money market fund or a 401(k) fund) so your percentages reflect everything you own.</p>
+    <div class="ae-head"><div>Bucket</div><div>Target %</div><div>Other $</div><div></div></div>
+    <div id="ae-buckets"></div>
+    <button class="btn-out-green" id="ae-add" style="padding:6px 12px;font-size:.75rem">+ Add bucket</button>
+    <div class="ae-sum" id="ae-sum"></div>
+    <div class="fg"><label>Rebalance when a bucket is off by more than (percentage points)</label><input type="number" id="ae-band" min="1" max="25" step="0.5"/></div>
+    <div class="fg"><label>Which bucket is each holding in?</label><div id="ae-assign"></div></div>
+    <div class="modal-actions">
+      <button class="btn-mp" id="ae-save">Save targets</button>
+      <button class="btn-mc" id="ae-cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
 <script type="module">
   import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
   import { getAuth, signInWithPopup, signInWithRedirect, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-auth.js";
@@ -692,6 +751,7 @@
 
       loadTransactions(user.uid);
       loadRothData(user.uid);
+      loadAllocation(user.uid);
       loadUserGroups(user.uid);
     } else {
       currentUser = null;
@@ -851,6 +911,7 @@
     const unsub = onSnapshot(q, async (snap) => {
       if (snap.empty) {
         latestHoldings = {};
+        allocValues = {}; renderAllocation();
         document.getElementById('holdings-list').innerHTML = `<div class="empty-st"><div class="icon">📈</div><h3>No investments yet.</h3></div>`;
         document.getElementById('journal-list').innerHTML = `<div class="empty-st"><div class="icon">📋</div><h3>No trades logged yet.</h3></div>`;
         document.getElementById('options-list').innerHTML = `<div class="empty-st"><div class="icon">📉</div><h3>No options tracked yet.</h3></div>`;
@@ -907,6 +968,7 @@
       }
 
       let portHTML = '', optHTML = '', totalVal = 0, openPos = 0, totalDayGain = 0;
+      allocValues = {};
 
       for (const [t, h] of Object.entries(holdings)) {
         if (h.shares <= 0) continue;
@@ -916,6 +978,7 @@
         const pc  = priceMap[t]?.pc || cp;
         const val = h.shares * cp;
         totalVal += val;
+        allocValues[t] = { val, type: h.type };
 
         // All-time return
         const retPct = ((cp - avg) / avg) * 100;
@@ -951,6 +1014,7 @@
         </div>`;
       }
       document.getElementById('holdings-list').innerHTML = portHTML || `<div class="empty-st">No open stock/crypto positions.</div>`;
+      renderAllocation();
       // Re-apply whichever filter is currently active
       const activeFilt = document.querySelector('.hf-btn.active')?.id?.replace('hf-','') || 'all';
       window.filterHoldings(activeFilt);
@@ -1069,6 +1133,229 @@
     const days     = Math.ceil((deadline - new Date()) / 86400000);
     el.textContent = `${days} days left to contribute for tax year 2026 (deadline: Apr 15, 2027)`;
   }
+
+  // ── ALLOCATION TARGETS & REBALANCING ─────────────────────────────────────────
+  // Settings live at portfolios/{uid}/settings/allocation:
+  //   { buckets: [{ id, name, target, extra }], assign: { TICKER: bucketId }, band }
+  // A holding with no saved assignment gets a suggested bucket from DEFAULT_ASSIGN.
+  const DEFAULT_ALLOC = {
+    buckets: [
+      { id: 'core', name: 'Core', target: 80, extra: 0 },
+      { id: 'gold', name: 'Gold', target: 10, extra: 0 },
+      { id: 'play', name: 'Play', target: 10, extra: 0 },
+    ],
+    assign: {},
+    band: 5,
+  };
+  const DEFAULT_ASSIGN = {
+    core: ['VTI','VOO','SPY','IVV','ITOT','SCHB','SCHX','SPLG','VT','VXUS','IXUS','VEA','VWO','VTSAX','VFIAX','VTIAX','FXAIX','FSKAX','FZROX','SWTSX','SWPPX'],
+    gold: ['GLD','IAU','GLDM','SGOL','AAAU','PHYS','BAR'],
+    bonds: ['BND','AGG','BNDX','TLT','IEF','SHY','TIP','VTIP','SCHZ','VBTLX','FXNAX'],
+    cash: ['SGOV','BIL','VGSH','SCHO','USFR','VMFXX','VUSXX','SPAXX','SWVXX'],
+  };
+  let allocSettings = structuredClone(DEFAULT_ALLOC);
+  let allocValues = {};       // { TICKER: { val, type } } from the latest price pass
+  let allocMode = 'trades';   // 'trades' | 'newmoney'
+  let allocContribution = 0;
+
+  function suggestBucket(ticker, type, buckets) {
+    const has = id => buckets.some(b => b.id === id);
+    if (type === 'crypto') return has('play') ? 'play' : buckets[buckets.length - 1]?.id;
+    for (const [id, list] of Object.entries(DEFAULT_ASSIGN)) if (has(id) && list.includes(ticker)) return id;
+    return has('play') ? 'play' : buckets[0]?.id;
+  }
+  function bucketOf(t) {
+    const a = allocSettings.assign[t];
+    return allocSettings.buckets.some(b => b.id === a) ? a : suggestBucket(t, allocValues[t]?.type, allocSettings.buckets);
+  }
+
+  async function loadAllocation(uid) {
+    try {
+      const snap = await getDoc(doc(db, `portfolios/${uid}/settings/allocation`));
+      if (snap.exists()) {
+        const d = snap.data();
+        if (Array.isArray(d.buckets) && d.buckets.length) allocSettings = {
+          buckets: d.buckets.map(b => ({ id: String(b.id), name: String(b.name || ''), target: +b.target || 0, extra: +b.extra || 0 })),
+          assign: d.assign || {},
+          band: +d.band || 5,
+        };
+      }
+    } catch (e) { console.warn('Allocation load:', e); }
+    renderAllocation();
+  }
+
+  function allocationState() {
+    const rows = allocSettings.buckets.map(b => ({ ...b, value: +b.extra || 0, tickers: [] }));
+    for (const [t, x] of Object.entries(allocValues)) {
+      const r = rows.find(r => r.id === bucketOf(t));
+      if (r) { r.value += x.val; r.tickers.push(t); }
+    }
+    const total = rows.reduce((s, r) => s + r.value, 0);
+    for (const r of rows) {
+      r.actual = total > 0 ? (r.value / total) * 100 : 0;
+      r.drift = r.actual - r.target;
+      r.out = Math.abs(r.drift) > allocSettings.band;
+    }
+    return { rows, total };
+  }
+
+  // Buy & sell: sell what's over target, buy what's under; the total stays the same.
+  // New money only: put a contribution into the buckets furthest below target, never selling.
+  function suggestedMoves(rows, total) {
+    if (allocMode === 'trades') {
+      return rows.map(r => ({ name: r.name, amt: (r.target / 100) * total - r.value }))
+                 .filter(m => Math.abs(m.amt) >= 1);
+    }
+    const C = Math.max(0, allocContribution), T = total + C;
+    const gaps = rows.map(r => ({ name: r.name, gap: Math.max(0, (r.target / 100) * T - r.value) }));
+    const sum = gaps.reduce((s, g) => s + g.gap, 0);
+    const scale = sum > C ? C / sum : 1;
+    return gaps.map(g => ({ name: g.name, amt: g.gap * scale })).filter(m => m.amt >= 1);
+  }
+  function newMoneyToReachTarget(rows, total) {
+    let need = total;
+    for (const r of rows) if (r.target > 0) need = Math.max(need, r.value / (r.target / 100));
+    return need - total;
+  }
+
+  function renderAllocation() {
+    const body = document.getElementById('alloc-body');
+    const status = document.getElementById('alloc-status');
+    if (!body) return;
+    const { rows, total } = allocationState();
+    const targetSum = rows.reduce((s, r) => s + r.target, 0);
+    if (total <= 0) {
+      status.textContent = ''; status.className = 'alloc-status';
+      body.innerHTML = `<div class="empty-st">Log a trade, or add "Other $" amounts in Edit targets, to see how your portfolio compares with your targets.</div>`;
+      return;
+    }
+    const needs = rows.some(r => r.out);
+    status.textContent = needs ? 'Rebalance suggested' : 'On target';
+    status.className = 'alloc-status ' + (needs ? 'warn' : 'ok');
+
+    const band = allocSettings.band;
+    let html = '';
+    if (Math.abs(targetSum - 100) > 0.01) {
+      html += `<div class="alloc-note" style="color:var(--coral);margin:0 0 14px">Your targets add up to ${targetSum.toFixed(1)}%, not 100%. Open Edit targets to fix them.</div>`;
+    }
+    for (const r of rows) {
+      const cls = r.out ? (r.drift > 0 ? 'over' : 'under') : '';
+      const lo = Math.max(0, r.target - band), hi = Math.min(100, r.target + band);
+      const sign = r.drift >= 0 ? '+' : '−';
+      html += `<div class="alloc-row">
+        <div class="alloc-top">
+          <span class="alloc-name">${esc(r.name)}</span>
+          <span class="alloc-nums">${fmt$(r.value)} · <strong style="color:${r.out ? 'var(--coral)' : '#fff'}">${r.actual.toFixed(1)}%</strong> vs ${r.target}% target (${sign}${Math.abs(r.drift).toFixed(1)} pts)</span>
+        </div>
+        <div class="alloc-track" role="img" aria-label="${esc(r.name)}: ${r.actual.toFixed(1)}% actual, ${r.target}% target">
+          <div class="alloc-band" style="left:${lo}%;width:${hi - lo}%"></div>
+          <div class="alloc-fill ${cls}" style="width:${Math.min(100, r.actual)}%"></div>
+          <div class="alloc-mark" style="left:calc(${Math.min(100, r.target)}% - 1px)"></div>
+        </div>
+        ${r.tickers.length || r.extra ? `<div class="alloc-tickers">${r.tickers.map(esc).join(', ')}${r.extra ? `${r.tickers.length ? ' + ' : ''}${fmt$(r.extra)} other` : ''}</div>` : ''}
+      </div>`;
+    }
+
+    const moves = suggestedMoves(rows, total);
+    html += `<div class="alloc-moves">
+      <h4>Suggested moves</h4>
+      <div class="alloc-mode">
+        <button class="hf-btn ${allocMode === 'trades' ? 'active' : ''}" data-alloc-mode="trades">Buy &amp; sell</button>
+        <button class="hf-btn ${allocMode === 'newmoney' ? 'active' : ''}" data-alloc-mode="newmoney">New money only</button>
+        ${allocMode === 'newmoney' ? `<input type="number" min="0" step="any" id="alloc-contrib" placeholder="Amount to add ($)" value="${allocContribution || ''}"/>` : ''}
+      </div>`;
+    if (allocMode === 'newmoney' && !allocContribution) {
+      html += `<div class="alloc-note" style="margin-top:0">Enter how much you plan to add. Reaching your targets without selling would take about ${fmt$(newMoneyToReachTarget(rows, total))}.</div>`;
+    } else if (!moves.length) {
+      html += `<div class="alloc-note" style="margin-top:0">You're on target. Nothing to do.</div>`;
+    } else {
+      for (const m of moves) {
+        const buy = m.amt > 0;
+        html += `<div class="alloc-move"><span>${buy ? 'Buy' : 'Sell'} <strong>${esc(m.name)}</strong></span><span class="${buy ? 'up' : 'dn'} fw7">${fmt$(Math.abs(m.amt))}</span></div>`;
+      }
+      if (!needs && allocMode === 'trades') html += `<div class="alloc-note">Every bucket is within ±${band} points of its target, so many investors would wait rather than trade.</div>`;
+    }
+    html += `<div class="alloc-note">Selling in a taxable account can trigger capital gains tax. Rebalancing inside a 401(k) or IRA, or with new money, avoids that. <a href="/blog/how-to-rebalance-your-portfolio">How to rebalance your portfolio →</a><br/>For education only, not financial advice. Consult a licensed financial advisor about your own situation.</div>
+    </div>`;
+    body.innerHTML = html;
+  }
+
+  document.getElementById('alloc-body').addEventListener('click', e => {
+    const b = e.target.closest('[data-alloc-mode]'); if (!b) return;
+    allocMode = b.dataset.allocMode; renderAllocation();
+  });
+  document.getElementById('alloc-body').addEventListener('change', e => {
+    if (e.target.id !== 'alloc-contrib') return;
+    allocContribution = Math.max(0, parseFloat(e.target.value) || 0); renderAllocation();
+  });
+
+  // Target editor
+  let editBuckets = [];
+  function aeRenderBuckets() {
+    document.getElementById('ae-buckets').innerHTML = editBuckets.map((b, i) => `<div class="ae-bucket">
+      <input data-i="${i}" data-f="name" value="${esc(b.name)}" placeholder="Bucket name" maxlength="30" aria-label="Bucket name"/>
+      <input data-i="${i}" data-f="target" type="number" min="0" max="100" step="0.5" value="${b.target}" aria-label="Target percent"/>
+      <input data-i="${i}" data-f="extra" type="number" min="0" step="any" value="${b.extra || ''}" placeholder="0" aria-label="Other dollars"/>
+      <button class="bsr" data-rm="${i}" aria-label="Remove bucket" ${editBuckets.length < 2 ? 'disabled' : ''}>✕</button>
+    </div>`).join('');
+    aeRenderSum(); aeRenderAssign();
+  }
+  function aeRenderSum() {
+    const sum = editBuckets.reduce((s, b) => s + (+b.target || 0), 0);
+    const ok = Math.abs(sum - 100) < 0.01;
+    const el = document.getElementById('ae-sum');
+    el.textContent = ok ? 'Targets add up to 100% ✓' : `Targets add up to ${sum.toFixed(1)}%. They need to add up to 100%.`;
+    el.style.color = ok ? 'var(--green)' : 'var(--coral)';
+  }
+  function aeRenderAssign() {
+    const box = document.getElementById('ae-assign');
+    const sel = Object.fromEntries([...box.querySelectorAll('select')].map(s => [s.dataset.t, s.value]));
+    const tickers = Object.keys(allocValues).sort();
+    if (!tickers.length) { box.innerHTML = '<div class="alloc-note" style="margin:0">No holdings yet.</div>'; return; }
+    box.innerHTML = tickers.map(t => {
+      const cur = editBuckets.some(b => b.id === sel[t]) ? sel[t]
+        : editBuckets.some(b => b.id === allocSettings.assign[t]) ? allocSettings.assign[t]
+        : suggestBucket(t, allocValues[t].type, editBuckets);
+      return `<div class="ae-assign"><span class="t-ticker">${esc(t)}</span><select data-t="${esc(t)}" aria-label="Bucket for ${esc(t)}">${editBuckets.map(b => `<option value="${esc(b.id)}" ${b.id === cur ? 'selected' : ''}>${esc(b.name || 'Untitled')}</option>`).join('')}</select></div>`;
+    }).join('');
+  }
+  document.getElementById('alloc-edit-btn').addEventListener('click', () => {
+    editBuckets = allocSettings.buckets.map(b => ({ ...b }));
+    document.getElementById('ae-band').value = allocSettings.band;
+    document.getElementById('ae-assign').innerHTML = '';
+    aeRenderBuckets();
+    document.getElementById('modal-alloc').style.display = 'flex';
+  });
+  document.getElementById('ae-cancel').addEventListener('click', () => { document.getElementById('modal-alloc').style.display = 'none'; });
+  document.getElementById('ae-add').addEventListener('click', () => {
+    editBuckets.push({ id: 'b' + Date.now().toString(36), name: '', target: 0, extra: 0 });
+    aeRenderBuckets();
+  });
+  document.getElementById('ae-buckets').addEventListener('input', e => {
+    const i = e.target.dataset.i, f = e.target.dataset.f; if (i == null) return;
+    editBuckets[i][f] = f === 'name' ? e.target.value : (parseFloat(e.target.value) || 0);
+    if (f === 'target') aeRenderSum();
+    if (f === 'name') aeRenderAssign();
+  });
+  document.getElementById('ae-buckets').addEventListener('click', e => {
+    const b = e.target.closest('[data-rm]'); if (!b || editBuckets.length < 2) return;
+    editBuckets.splice(+b.dataset.rm, 1); aeRenderBuckets();
+  });
+  document.getElementById('ae-save').addEventListener('click', async () => {
+    const buckets = editBuckets.map(b => ({ ...b, name: b.name.trim() || 'Untitled', target: +b.target || 0, extra: Math.max(0, +b.extra || 0) }));
+    const sum = buckets.reduce((s, b) => s + b.target, 0);
+    if (Math.abs(sum - 100) > 0.01) return alert(`Your targets add up to ${sum.toFixed(1)}%. They need to add up to 100%.`);
+    const assign = {};
+    document.querySelectorAll('#ae-assign select').forEach(s => { assign[s.dataset.t] = s.value; });
+    const band = Math.min(25, Math.max(1, parseFloat(document.getElementById('ae-band').value) || 5));
+    const next = { buckets, assign: { ...allocSettings.assign, ...assign }, band };
+    try {
+      if (currentUser) await setDoc(doc(db, `portfolios/${currentUser.uid}/settings/allocation`), { ...next, updatedAt: new Date() });
+      allocSettings = next;
+      document.getElementById('modal-alloc').style.display = 'none';
+      renderAllocation();
+    } catch (e) { alert('Could not save your targets: ' + e.message); }
+  });
 
   async function loadRothData(uid) {
     const year = document.getElementById('roth-year')?.value || '2026';
