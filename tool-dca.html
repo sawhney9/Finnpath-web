@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Auto-Invest Simulator — Finnpath</title>
   <link rel="canonical" href="https://finnpath.com/tool-dca"/>
-  <meta name="description" content="See how automatic recurring investments grow over time — from index funds to Bitcoin. Fractional shares included."/>
+  <meta name="description" content="See how automatic recurring investments in index funds and bonds grow over time. Fractional shares included."/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="Finnpath"/>
   <meta property="og:title" content="Auto-Invest Simulator — Finnpath"/>
-  <meta property="og:description" content="See how automatic recurring investments grow over time — from index funds to Bitcoin. Fractional shares included."/>
+  <meta property="og:description" content="See how automatic recurring investments in index funds and bonds grow over time. Fractional shares included."/>
   <meta property="og:url" content="https://finnpath.com/tool-dca"/>
   <meta name="twitter:card" content="summary"/>
   <meta name="twitter:title" content="Auto-Invest Simulator — Finnpath"/>
-  <meta name="twitter:description" content="See how automatic recurring investments grow over time — from index funds to Bitcoin. Fractional shares included."/>
+  <meta name="twitter:description" content="See how automatic recurring investments in index funds and bonds grow over time. Fractional shares included."/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="shared.css?v=7"/>
+  <link rel="stylesheet" href="shared.css?v=8"/>
   <style>
     .page-hero { padding: calc(var(--nav-h) + 56px) 56px 56px; background: var(--navy-mid); border-bottom: 1px solid var(--border); position: relative; z-index: 1; }
     .page-hero-inner { max-width: 1160px; margin-inline: auto; }
@@ -120,6 +120,7 @@
     }
   </style>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the Auto-Invest Simulator show?","acceptedAnswer":{"@type":"Answer","text":"How investing a fixed amount on a schedule, with fractional shares, can grow over time."}},{"@type":"Question","name":"Where do the return numbers come from?","acceptedAnswer":{"@type":"Answer","text":"Each preset uses a rough long-run historical average: S&P 500 10%, Nasdaq-100 13%, US bonds 4.5%. They are not forecasts, and real returns vary a lot from year to year. Use Custom to try your own number."}},{"@type":"Question","name":"Does it show the ups and downs?","acceptedAnswer":{"@type":"Answer","text":"No. It grows at a steady average rate. Real markets have bad years, and investing automatically through them is part of why the strategy works."}},{"@type":"Question","name":"Why does automatic investing work?","acceptedAnswer":{"@type":"Answer","text":"You buy on a schedule instead of guessing the right moment, so you pick up more shares when prices are low and keep going in a bad stretch."}},{"@type":"Question","name":"Are fees and taxes included?","acceptedAnswer":{"@type":"Answer","text":"No."}}]}</script>
 </head>
 <body>
 
@@ -180,16 +181,6 @@
               <div class="asset-ticker">VOO / VTI</div>
               <div class="asset-name">S&P 500 Index</div>
               <div class="asset-ret" style="color:var(--green)">~10% avg/yr</div>
-            </button>
-            <button class="asset-btn" data-ticker="BTC" data-ret="40" data-name="Bitcoin">
-              <div class="asset-ticker">BTC</div>
-              <div class="asset-name">Bitcoin</div>
-              <div class="asset-ret" style="color:var(--sky)">~40% avg/yr (volatile)</div>
-            </button>
-            <button class="asset-btn" data-ticker="ETH" data-ret="30" data-name="Ethereum">
-              <div class="asset-ticker">ETH</div>
-              <div class="asset-name">Ethereum</div>
-              <div class="asset-ret" style="color:var(--sky)">~30% avg/yr (volatile)</div>
             </button>
             <button class="asset-btn" data-ticker="BONDS" data-ret="4.5" data-name="US Bonds">
               <div class="asset-ticker">BND</div>
@@ -329,13 +320,24 @@
         <div class="note-body">
           <h3>Why automatic investing works</h3>
           <p>This strategy is called <strong>Dollar Cost Averaging (DCA)</strong>. When prices are high, your fixed amount buys fewer shares. When prices drop, it buys more. Over time, this averages out your cost per share and <strong>removes the impossible question of "when is the right time to buy."</strong></p>
-          <p style="margin-top:10px">Most brokerages (Fidelity, Vanguard, Schwab, Robinhood, Coinbase) let you set up automatic recurring investments in seconds. You can buy fractional shares of any stock, ETF, or crypto — even $5 buys you a piece of Amazon or Bitcoin.</p>
+          <p style="margin-top:10px">Most brokerages (Fidelity, Vanguard, Schwab, Robinhood) let you set up automatic recurring investments in seconds. You can buy fractional shares of most stocks and ETFs — even $5 buys you a piece of Amazon or an S&amp;P 500 fund.</p>
         </div>
       </div>
 
     </div><!-- /results -->
   </div>
 </div>
+
+<section class="tool-faq" aria-labelledby="tool-faq-h">
+  <div class="tool-faq-eyebrow">How it works</div>
+  <h2 id="tool-faq-h">Common questions</h2>
+  <details><summary>What does the Auto-Invest Simulator show?</summary><p>How investing a fixed amount on a schedule, with fractional shares, can grow over time.</p></details>
+  <details><summary>Where do the return numbers come from?</summary><p>Each preset uses a rough long-run historical average: S&amp;P 500 10%, Nasdaq-100 13%, US bonds 4.5%. They are not forecasts, and real returns vary a lot from year to year. Use Custom to try your own number.</p></details>
+  <details><summary>Does it show the ups and downs?</summary><p>No. It grows at a steady average rate. Real markets have bad years, and investing automatically through them is part of why the strategy works.</p></details>
+  <details><summary>Why does automatic investing work?</summary><p>You buy on a schedule instead of guessing the right moment, so you pick up more shares when prices are low and keep going in a bad stretch.</p></details>
+  <details><summary>Are fees and taxes included?</summary><p>No.</p></details>
+  <p class="tool-faq-note">For education only, not financial advice. Talk with a licensed financial advisor about your own situation.</p>
+</section>
 
 <script>
   // ── State ──
@@ -346,7 +348,7 @@
 
   // Approximate current prices for share count display
   const APPROX_PRICES = {
-    SP500: 540, BTC: 65000, ETH: 3500, BONDS: 75, NASDAQ: 450, CUSTOM: 100
+    SP500: 540, BONDS: 75, NASDAQ: 450, CUSTOM: 100
   };
 
   const fmt$ = n => '$' + Math.round(n).toLocaleString();

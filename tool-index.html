@@ -16,7 +16,7 @@
   <meta name="twitter:description" content="A plain-English guide to index fund investing, plus an expense ratio calculator that shows how fees quietly steal your returns."/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="shared.css?v=7"/>
+  <link rel="stylesheet" href="shared.css?v=8"/>
   <style>
     .page-hero { padding: calc(var(--nav-h) + 56px) 56px 56px; background: var(--navy-mid); border-bottom: 1px solid var(--border); position: relative; z-index: 1; }
     .page-hero-inner { max-width: 1160px; margin-inline: auto; }
@@ -100,6 +100,7 @@
     }
   </style>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is an index fund?","acceptedAnswer":{"@type":"Answer","text":"A fund that buys every company in a market index, like the S&P 500, instead of trying to pick winners. That keeps costs low and spreads your risk."}},{"@type":"Question","name":"What is an expense ratio?","acceptedAnswer":{"@type":"Answer","text":"The yearly fee a fund charges, as a percentage of your money. 0.03% costs $3 a year per $10,000 invested; 1% costs $100."}},{"@type":"Question","name":"What does the fee calculator show?","acceptedAnswer":{"@type":"Answer","text":"The same investments in a low-cost fund (0.03% by default) and a high-cost fund (1% by default), with the same return before fees. The gap at the end is what the fees cost you."}},{"@type":"Question","name":"How do I get started?","acceptedAnswer":{"@type":"Answer","text":"Pick a broad, low-cost index fund at a brokerage or inside your 401(k), and set up automatic contributions."}}]}</script>
 </head>
 <body>
 
@@ -329,6 +330,16 @@
 
   </div>
 </div>
+
+<section class="tool-faq" aria-labelledby="tool-faq-h">
+  <div class="tool-faq-eyebrow">How it works</div>
+  <h2 id="tool-faq-h">Common questions</h2>
+  <details><summary>What is an index fund?</summary><p>A fund that buys every company in a market index, like the S&amp;P 500, instead of trying to pick winners. That keeps costs low and spreads your risk.</p></details>
+  <details><summary>What is an expense ratio?</summary><p>The yearly fee a fund charges, as a percentage of your money. 0.03% costs $3 a year per $10,000 invested; 1% costs $100.</p></details>
+  <details><summary>What does the fee calculator show?</summary><p>The same investments in a low-cost fund (0.03% by default) and a high-cost fund (1% by default), with the same return before fees. The gap at the end is what the fees cost you.</p></details>
+  <details><summary>How do I get started?</summary><p>Pick a broad, low-cost index fund at a brokerage or inside your 401(k), and set up automatic contributions.</p></details>
+  <p class="tool-faq-note">For education only, not financial advice. Talk with a licensed financial advisor about your own situation.</p>
+</section>
 
 <script>
   const fmt$ = n => '$' + Math.round(n).toLocaleString();

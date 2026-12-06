@@ -16,7 +16,7 @@
   <meta name="twitter:description" content="Enter your paycheck and see your 50/30/20 split instantly. Watch your savings compound into real wealth over time."/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="shared.css?v=7"/>
+  <link rel="stylesheet" href="shared.css?v=8"/>
   <style>
     .page-hero { padding: calc(var(--nav-h) + 56px) 56px 56px; background: var(--navy-mid); border-bottom: 1px solid var(--border); position: relative; z-index: 1; }
     .page-hero-inner { max-width: 1160px; margin-inline: auto; }
@@ -98,6 +98,7 @@
     }
   </style>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is 50/30/20?","acceptedAnswer":{"@type":"Answer","text":"A budgeting guideline: 50% of take-home pay on needs, 30% on wants and 20% on savings and investing."}},{"@type":"Question","name":"What number do I enter?","acceptedAnswer":{"@type":"Answer","text":"Your monthly take-home pay, meaning what lands in your account after tax and deductions."}},{"@type":"Question","name":"How is growth calculated?","acceptedAnswer":{"@type":"Answer","text":"The savings portion is invested each month at the return you choose (10% by default) and compounds over time. It's a fixed rate, not a forecast."}},{"@type":"Question","name":"What if I can't save 20%?","acceptedAnswer":{"@type":"Answer","text":"Start with any amount, automate it, and raise it when your pay goes up. The habit matters more than the exact percentage."}},{"@type":"Question","name":"Is my information saved?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser."}}]}</script>
 </head>
 <body>
 
@@ -303,6 +304,17 @@
     </div><!-- /results -->
   </div>
 </div>
+
+<section class="tool-faq" aria-labelledby="tool-faq-h">
+  <div class="tool-faq-eyebrow">How it works</div>
+  <h2 id="tool-faq-h">Common questions</h2>
+  <details><summary>What is 50/30/20?</summary><p>A budgeting guideline: 50% of take-home pay on needs, 30% on wants and 20% on savings and investing.</p></details>
+  <details><summary>What number do I enter?</summary><p>Your monthly take-home pay, meaning what lands in your account after tax and deductions.</p></details>
+  <details><summary>How is growth calculated?</summary><p>The savings portion is invested each month at the return you choose (10% by default) and compounds over time. It's a fixed rate, not a forecast.</p></details>
+  <details><summary>What if I can't save 20%?</summary><p>Start with any amount, automate it, and raise it when your pay goes up. The habit matters more than the exact percentage.</p></details>
+  <details><summary>Is my information saved?</summary><p>No. Everything runs in your browser.</p></details>
+  <p class="tool-faq-note">For education only, not financial advice. Talk with a licensed financial advisor about your own situation.</p>
+</section>
 
 <script>
   const fmt = n => '$' + Math.round(n).toLocaleString();

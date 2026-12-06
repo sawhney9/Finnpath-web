@@ -300,3 +300,16 @@ h2 em { font-style:italic; color:var(--coral); }
   @media(max-width:480px){
     .nav-auth .btn-dash-nav { display: none; }
   }
+
+/* ── Tool FAQ ("How it works") ─────────────────────────────────────────── */
+.tool-faq{max-width:760px;margin:48px auto 56px;padding:0 16px;box-sizing:border-box;}
+.tool-faq-eyebrow{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--green);margin-bottom:6px;}
+.tool-faq h2{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--white);margin:0 0 18px;}
+.tool-faq details{border:1px solid var(--border);background:var(--navy-mid);border-radius:12px;margin-bottom:10px;}
+.tool-faq summary{cursor:pointer;list-style:none;padding:15px 44px 15px 18px;font-weight:700;font-size:.95rem;color:var(--white);position:relative;}
+.tool-faq summary::-webkit-details-marker{display:none;}
+.tool-faq summary::after{content:'+';position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:1.2rem;color:var(--white-dim);}
+.tool-faq details[open] summary::after{content:'−';}
+.tool-faq summary:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:12px;}
+.tool-faq details p{margin:0;padding:0 18px 16px;font-size:.9rem;line-height:1.65;color:var(--white-dim);}
+.tool-faq-note{font-size:.75rem;color:var(--white-dim);margin-top:14px;}
