@@ -51,6 +51,12 @@ const articles = extractArticles(html);
 const chartScript = extractChartScript(html);
 
 // ── Small helpers ─────────────────────────────────────────────────────────────
+// "December 6, 2026" -> "2026-12-06" (Google wants ISO 8601 in structured data)
+const isoDate = d => {
+  const t = new Date(d);
+  return isNaN(t) ? d : `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+};
+
 const esc = s => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;');
@@ -164,7 +170,7 @@ function page(article, all) {
     headline: article.title,
     description: article.excerpt,
     image: img,
-    datePublished: article.date,
+    datePublished: isoDate(article.date),
     author: { '@type': 'Person', name: article.author || 'Finnpath Team' },
     publisher: {
       '@type': 'Organization', name: 'Finnpath',
@@ -172,6 +178,15 @@ function page(article, all) {
     },
     mainEntityOfPage: url,
   };
+
+  const faqLd = Array.isArray(article.faq) && article.faq.length ? {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: article.faq.map(f => ({
+      '@type': 'Question', name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  } : null;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -195,6 +210,7 @@ function page(article, all) {
 <link rel="stylesheet" href="../shared.css"/>
 ${STYLE}
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
+${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd)}</script>` : ''}
 </head>
 <body>
 ${NAV}
@@ -242,6 +258,14 @@ for (const a of articles) {
   fs.writeFileSync(path.join(OUT_DIR, `${a.id}.html`), page(a, articles));
   written++;
 }
+
+// ── Remove pages for articles no longer in ARTICLES (redirected in _redirects) ─
+const live = new Set(articles.filter(a => a.id).map(a => `${a.id}.html`));
+let pruned = 0;
+for (const f of fs.readdirSync(OUT_DIR)) {
+  if (f.endsWith('.html') && !live.has(f)) { fs.unlinkSync(path.join(OUT_DIR, f)); pruned++; }
+}
+if (pruned) console.log(`Removed ${pruned} stale article pages`);
 
 // ── sitemap.xml (main pages + every article) ──────────────────────────────────
 const staticPages = [
