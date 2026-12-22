@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://finnpath.com/</loc><lastmod>2026-11-17</lastmod><priority>1.0</priority></url>
-  <url><loc>https://finnpath.com/blog</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority></url>
+  <url><loc>https://finnpath.com/blog</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
   <url><loc>https://finnpath.com/learn</loc><lastmod>2026-11-17</lastmod><priority>0.7</priority></url>
   <url><loc>https://finnpath.com/paths</loc><lastmod>2026-11-17</lastmod><priority>0.7</priority></url>
   <url><loc>https://finnpath.com/calculator</loc><lastmod>2026-11-17</lastmod><priority>0.7</priority></url>
@@ -16,6 +16,7 @@
   <url><loc>https://finnpath.com/tools</loc><lastmod>2026-11-17</lastmod><priority>0.7</priority></url>
   <url><loc>https://finnpath.com/tools/rsu-selldown</loc><lastmod>2026-11-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://finnpath.com/tools/retirement-check</loc><lastmod>2026-11-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://finnpath.com/blog/the-retirement-deadline-nobody-tells-you-about</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
   <url><loc>https://finnpath.com/blog/when-your-401k-goes-dark-what-tech-glitches-teach-us-about-p</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://finnpath.com/blog/crypto-regulation-is-coming-what-it-actually-means-for-your-</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
   <url><loc>https://finnpath.com/blog/the-fed-just-raised-rates-again-what-1980-can-teach-us-about</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
